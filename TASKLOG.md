@@ -8,7 +8,7 @@
 
 ## Phase 1: Repository Initialization & Stateless FastAPI Backend
 
-- [ ] ### Task 1.1: Monorepo / Workspace Directory Structure Setup
+- [X] ### Task 1.1: Monorepo / Workspace Directory Structure Setup
   - Work from the existing workspace root `idiombits-workspace/`; do not create a nested workspace or move `.github/docs/`.
   - Create `idiombits-api/` (FastAPI backend) and `idiombits_mobile/` (Flutter Android app) if they do not already exist. Keep the existing documentation files in `.github/docs/`.
   - Verify Python 3.11+ is installed with `py -3.11 --version`; install it if needed before creating the API environment.

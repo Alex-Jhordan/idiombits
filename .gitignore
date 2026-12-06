@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+**/.env
+
+# Flutter
+build/
+.dart_tool/
+
+# Android
+local.properties
+
+# Signing
+*.jks
+*.keystore
+key.properties
