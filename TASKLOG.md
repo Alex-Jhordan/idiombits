@@ -129,7 +129,7 @@
 
 ## Phase 3: Drift (SQLite) Persistence & Core Domain Logic
 
-- [ ] ### Task 3.1: Define Drift Tables and Generate Database Code
+- [X] ### Task 3.1: Define Drift Tables and Generate Database Code
   - In `lib/features/phrases/domain/phrase_status.dart`, define `enum PhraseStatus { registered, active, learned }`.
   - In `lib/core/database/app_database.dart`, define two Drift tables:
     - `Phrases`: `id` (`autoIncrement`), `spanishText` (`text`), `englishText` (`text`), `status` (`textEnum<PhraseStatus>()`), `createdAt` (`dateTime`), nullable `activatedAt` and `learnedAt`, and nullable `lastNotificationScheduledDate` (`text`, device-local `YYYY-MM-DD`). This notification marker prevents rescheduling the same phrase on the same day; it is not a notification history.
