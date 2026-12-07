@@ -14,9 +14,11 @@
   - Verify Python 3.11+ is installed with `py -3.11 --version`; install it if needed before creating the API environment.
   - Initialize Git at this workspace root only if it is not already a repository. Configure the root `.gitignore` to ignore `.venv/`, `__pycache__/`, `.pytest_cache/`, `.env` and `**/.env`, Flutter build artifacts (`build/`, `.dart_tool/`), Android `local.properties`, and signing files (`*.jks`, `*.keystore`, `key.properties`).
 
-- [ ] ### Task 1.2: FastAPI Project Scaffolding and Dependencies
-  - Inside `idiombits-api/`, create a Python 3.11 virtual environment with `py -3.11 -m venv .venv`; install runtime and development dependencies using `.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt`.
-  - Add runtime dependencies to `requirements.txt`: `fastapi`, `uvicorn[standard]`, `pydantic-settings`, `python-dotenv`, and Google's Gemini SDK (`google-genai`). Add `pytest` and `httpx` to `requirements-dev.txt` and include `-r requirements.txt`.
+- [X] ### Task 1.2: FastAPI Project Scaffolding and Dependencies
+  - From the workspace root, enter `idiombits-api/` with `cd idiombits-api` and create the virtual environment with `python -m venv .venv`.
+  - Create `requirements.txt` in `idiombits-api/` (for example, in the editor) and add one runtime dependency per line: `fastapi`, `uvicorn[standard]`, `pydantic-settings`, `python-dotenv`, and Google's Gemini SDK (`google-genai`).
+  - Create `requirements-dev.txt` in `idiombits-api/` and add `-r requirements.txt`, `pytest`, and `httpx`, each on its own line. The `-r` line tells pip to include the runtime dependencies from `requirements.txt`.
+  - From `idiombits-api/`, install the dependencies with `.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt`. This reads both requirements files and installs their packages into `.venv`; it does not create or populate either file. Activating `.venv` first is optional when using this command.
   - Create the directory structure:
     ```text
     idiombits-api/
@@ -40,7 +42,7 @@
     LLM_API_KEY=replace_with_local_key
     LLM_MODEL_NAME=gemini-3-flash-preview
     ```
-  - From `idiombits-api/`, run `if (-not (Test-Path .env)) { Copy-Item .env.example .env }`, then run `notepad .env` and add the real key locally. Never put the key in Flutter, the APK, source control, or command examples.
+  - From `idiombits-api/`, run `if not exist .env copy .env.example .env`, then run `notepad .env` and add the real key locally. Never put the key in Flutter, the APK, source control, or command examples.
 
 - [ ] ### Task 1.3: Implement `POST /api/v1/idiomize` Endpoint and Prompt Engine
   - In `app/schemas.py`, define Pydantic models:
