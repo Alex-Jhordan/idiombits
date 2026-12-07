@@ -67,7 +67,7 @@
 
 ## Phase 2: Flutter App Initialization & Clean Layered Architecture
 
-- [ ] ### Task 2.1: Flutter Project Creation and Package Configuration
+- [X] ### Task 2.1: Flutter Project Creation and Package Configuration
   - Before creating the app, verify `flutter --version`, `dart --version`, `flutter doctor -v`, and `adb --version`. Install Flutter stable, Android Studio/SDK, and Android platform tools if missing; install Android SDK Platform 35 and API 26, then confirm an API 35 emulator is visible with `adb devices`.
   - From the existing workspace root, run `flutter create --org com.idiombits --platforms android idiombits_mobile`.
   - Confirm the generated entry point is `idiombits_mobile/lib/main.dart`; keep and extend it rather than creating a second entry point.

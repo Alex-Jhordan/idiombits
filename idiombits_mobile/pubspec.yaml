@@ -1,0 +1,31 @@
+name: idiombits_mobile
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.2
+
+dependencies:
+  dio: ^5.11.1
+  drift: ^2.35.4
+  flutter_local_notifications: ^23.0.4
+  flutter_riverpod: ^3.5.0
+  flutter_timezone: ^5.1.1
+  flutter:
+    sdk: flutter
+  intl: ^0.20.3
+  path: ^1.9.1
+  path_provider: ^2.1.6
+  sqlite3_flutter_libs: ^0.5.39
+  timezone: ^0.11.2
+
+dev_dependencies:
+  build_runner: ^2.17.1
+  drift_dev: ^2.35.3
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
