@@ -137,7 +137,7 @@
   - Persist only phrase data/status, the notification-scheduled date per phrase, and the single test-start date marker. Never persist test snapshots, answers, scores, or test history.
   - Store the database in the app support directory using `NativeDatabase.createInBackground`; provide an in-memory database connection for tests and run `dart run build_runner build --delete-conflicting-outputs` from `idiombits_mobile/` to generate `app_database.g.dart`.
 
-- [ ] ### Task 3.2: Implement Time Window, Cycle Date, and Text Normalization Helpers
+- [X] ### Task 3.2: Implement Time Window, Cycle Date, and Text Normalization Helpers
   - In `lib/core/utils/cycle_time_helper.dart`, implement:
     - `enum AppOperationalPhase { quietPeriod, passiveExposure, testWindow }`
     - `AppOperationalPhase getCurrentPhase(DateTime now)`: returns `quietPeriod` from `00:00` to `08:59`, `passiveExposure` from `09:00` to `17:59`, and `testWindow` from `18:00` to `23:59`, in device-local time.
