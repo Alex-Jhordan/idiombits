@@ -144,7 +144,7 @@
     - `String getCurrentCycleDate(DateTime now)`: returns the device-local `YYYY-MM-DD` date for `now`.
   - In `lib/core/utils/text_normalizer.dart`, implement `String normalizeEnglishText(String input)` and `bool isAnswerCorrect(String userInput, String expectedEnglish)` (lowercase, remove punctuation including apostrophes, collapse repeated whitespace, trim, and compare exactly; do not expand contractions or accept synonyms).
 
-- [ ] ### Task 3.3: Implement Phrase Repository & FIFO Queue Rebalancing
+- [X] ### Task 3.3: Implement Phrase Repository & FIFO Queue Rebalancing
   - In `lib/features/phrases/data/phrase_remote_datasource.dart`, implement `Future<String> fetchIdiomaticEnglish(String spanishPhrase)` using `Dio` with a 10-second timeout calling `POST /idiomize`.
   - In `lib/features/phrases/data/phrase_repository.dart`, implement transactional methods on `AppDatabase`:
     - `Future<void> rebalanceActivePool()`: counts rows where `status == active`; if `< 5`, queries oldest `registered` rows ordered by `createdAt ASC` up to `5 - activeCount` and updates them to `active` with `activatedAt = DateTime.now()`.
