@@ -158,7 +158,7 @@
 
 ## Phase 4: Android Permissions & Daytime Passive Notification Scheduler
 
-- [ ] ### Task 4.1: Configure AndroidManifest Permissions and Notification Channels
+- [X] ### Task 4.1: Configure AndroidManifest Permissions and Notification Channels
   - In `idiombits_mobile/android/app/src/main/AndroidManifest.xml`, add permissions:
     - `android.permission.INTERNET`
     - `android.permission.POST_NOTIFICATIONS`
