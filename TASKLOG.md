@@ -168,7 +168,7 @@
   - Permit cleartext HTTP only in `android/app/src/debug/AndroidManifest.xml` for local development. Do not weaken release manifest network security.
   - Request notification permission on Android 13+ and exact-alarm permission through the plugin; handle denied permission without preventing phrase saving or offline use.
 
-- [ ] ### Task 4.2: Implement Passive Notification Distribution Service
+- [X] ### Task 4.2: Implement Passive Notification Distribution Service
   - In `lib/core/services/notification_scheduler_service.dart`, initialize `FlutterLocalNotificationsPlugin` and the `timezone` database, and use the device's current local timezone.
   - Create a silent Android notification channel (`id: 'passive_phrase_exposure'`, `importance: Importance.low`, `playSound: false`, `enableVibration: false`).
   - Implement `Future<void> syncDaytimeNotifications(List<Phrase> activePhrases, DateTime now)`:

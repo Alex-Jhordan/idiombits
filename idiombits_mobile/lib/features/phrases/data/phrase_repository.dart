@@ -1,13 +1,15 @@
 import 'package:drift/drift.dart';
 
 import '../../../core/database/app_database.dart';
+import '../../../core/services/notification_scheduler_service.dart';
 import '../../../core/utils/cycle_time_helper.dart';
 import '../domain/phrase_status.dart';
 
 class PhraseRepository {
-  const PhraseRepository(this._database);
+  const PhraseRepository(this._database, {this._notificationScheduler});
 
   final AppDatabase _database;
+  final NotificationSchedulerService? _notificationScheduler;
 
   Stream<List<Phrase>> watchPhrasesByStatus(PhraseStatus status) {
     return (_database.select(_database.phrases)
@@ -26,8 +28,8 @@ class PhraseRepository {
         .map((state) => state?.testStartedDate);
   }
 
-  Future<void> addPhrase(String spanish, String english) {
-    return _database.transaction(() async {
+  Future<void> addPhrase(String spanish, String english) async {
+    await _database.transaction(() async {
       await _database
           .into(_database.phrases)
           .insert(
@@ -40,14 +42,16 @@ class PhraseRepository {
           );
       await _rebalanceActivePoolInTransaction();
     });
+    await _syncActiveNotifications();
   }
 
-  Future<void> rebalanceActivePool() {
-    return _database.transaction(_rebalanceActivePoolInTransaction);
+  Future<void> rebalanceActivePool() async {
+    await _database.transaction(_rebalanceActivePoolInTransaction);
+    await _syncActiveNotifications();
   }
 
-  Future<void> markPhraseAsLearned(int phraseId) {
-    return _database.transaction(() async {
+  Future<void> markPhraseAsLearned(int phraseId) async {
+    await _database.transaction(() async {
       final updatedRows =
           await (_database.update(_database.phrases)..where(
                 (phrase) =>
@@ -67,10 +71,11 @@ class PhraseRepository {
 
       await _rebalanceActivePoolInTransaction();
     });
+    await _syncActiveNotifications();
   }
 
-  Future<void> deletePhrase(int phraseId) {
-    return _database.transaction(() async {
+  Future<void> deletePhrase(int phraseId) async {
+    await _database.transaction(() async {
       final deletedRows = await (_database.delete(
         _database.phrases,
       )..where((phrase) => phrase.id.equals(phraseId))).go();
@@ -81,6 +86,7 @@ class PhraseRepository {
 
       await _rebalanceActivePoolInTransaction();
     });
+    await _syncActiveNotifications();
   }
 
   Future<bool> startTestSession({DateTime? startedAt}) {
@@ -114,8 +120,8 @@ class PhraseRepository {
                 _database.phrases.status.equalsValue(PhraseStatus.active),
               ))
             .getSingle();
-    final activeCount =
-        (activeCountRow.read(activeCountExpression) ?? 0).toInt();
+    final activeCount = (activeCountRow.read(activeCountExpression) ?? 0)
+        .toInt();
     final availableSlots = 5 - activeCount;
 
     if (availableSlots <= 0) {
@@ -147,5 +153,24 @@ class PhraseRepository {
         activatedAt: Value(DateTime.now()),
       ),
     );
+  }
+
+  Future<void> _syncActiveNotifications() async {
+    final scheduler = _notificationScheduler;
+    if (scheduler == null) {
+      return;
+    }
+
+    final activePhrases =
+        await (_database.select(_database.phrases)
+              ..where(
+                (phrase) => phrase.status.equalsValue(PhraseStatus.active),
+              )
+              ..orderBy([
+                (phrase) => OrderingTerm.asc(phrase.createdAt),
+                (phrase) => OrderingTerm.asc(phrase.id),
+              ]))
+            .get();
+    await scheduler.syncDaytimeNotifications(activePhrases, DateTime.now());
   }
 }
