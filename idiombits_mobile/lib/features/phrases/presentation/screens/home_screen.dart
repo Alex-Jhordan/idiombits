@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/database/app_database.dart';
 import '../providers/phrases_provider.dart';
+import '../widgets/add_phrase_sheet.dart';
 import '../widgets/nightly_test_banner.dart';
 import '../widgets/phrase_card.dart';
 
@@ -60,6 +61,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('$feature will be available in a later step.')),
     );
+  }
+
+  Future<void> _openAddPhraseSheet() async {
+    final phraseAdded = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (context) => const AddPhraseSheet(),
+    );
+    if (phraseAdded == true && mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Phrase added')));
+    }
   }
 
   Widget _buildPhraseList(
@@ -173,7 +187,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ],
         ),
         floatingActionButton: FloatingActionButton.extended(
-          onPressed: () => _showPendingFeature('Add Phrase'),
+          onPressed: _openAddPhraseSheet,
           icon: const Icon(Icons.add),
           label: const Text('Add Phrase'),
         ),

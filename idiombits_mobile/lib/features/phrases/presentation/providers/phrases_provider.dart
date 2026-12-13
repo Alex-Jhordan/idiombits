@@ -6,13 +6,20 @@ import '../../../../core/database/app_database.dart';
 import '../../../../core/services/notification_scheduler_service.dart';
 import '../../../../core/utils/cycle_time_helper.dart';
 import '../../data/phrase_repository.dart';
+import '../../data/phrase_remote_datasource.dart';
 import '../../domain/phrase_status.dart';
+
+typedef AddPhraseAction = Future<void> Function(String spanishPhrase);
 
 final appDatabaseProvider = FutureProvider<AppDatabase>((ref) async {
   final database = await AppDatabase.open();
   ref.onDispose(database.close);
   return database;
 });
+
+final phraseRemoteDatasourceProvider = Provider<PhraseRemoteDatasource>(
+  (ref) => PhraseRemoteDatasource(),
+);
 
 final notificationSchedulerServiceProvider =
     FutureProvider<NotificationSchedulerService>((ref) async {
@@ -31,6 +38,15 @@ final phraseRepositoryProvider = FutureProvider<PhraseRepository>((ref) async {
     database,
     notificationScheduler: notificationScheduler,
   );
+});
+
+final addPhraseActionProvider = Provider<AddPhraseAction>((ref) {
+  final datasource = ref.watch(phraseRemoteDatasourceProvider);
+  return (spanishPhrase) async {
+    final englishPhrase = await datasource.fetchIdiomaticEnglish(spanishPhrase);
+    final repository = await ref.read(phraseRepositoryProvider.future);
+    await repository.addPhrase(spanishPhrase, englishPhrase);
+  };
 });
 
 final testStartedDateProvider = StreamProvider<String?>((ref) async* {

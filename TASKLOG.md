@@ -194,7 +194,7 @@
   - In `lib/features/phrases/presentation/widgets/nightly_test_banner.dart`, render the top status card with these states: `09:00–17:59`: `"Passive mode active. Test unlocks at 6:00 PM."`; eligible test: `"Ready for your daily recall (X phrases)."`; already attempted: `"Today's test has been used. Come back tomorrow at 6:00 PM."`; no active phrases: `"Add phrases to start learning."`; `00:00–08:59`: `"Notifications start at 9:00 AM. Your test opens at 6:00 PM."`. Disable the button except when eligible.
   - In `lib/features/phrases/presentation/widgets/phrase_card.dart` and `home_screen.dart`, build the 3-tab layout (`Active (X/5)`, `Queue (X)`, `Learned (X)`), phrase cards showing bold English and muted Spanish text, swipe/icon deletion with confirmation, and the `+ Add Phrase` FAB.
 
-- [ ] ### Task 5.3: Add Phrase Bottom Sheet Modal
+- [X] ### Task 5.3: Add Phrase Bottom Sheet Modal
   - In `lib/features/phrases/presentation/widgets/add_phrase_sheet.dart`, build a modal bottom sheet with a multi-line Spanish input field (`maxLength: 200`) and `"Translate & Save"` CTA.
   - Handle loading state (`"Adapting..."` spinner, disabled input), `DioException` offline/timeout states (inline error banner preserving typed text), and success state (closing modal and showing confirmation snackbar).
 
