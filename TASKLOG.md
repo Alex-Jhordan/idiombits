@@ -189,7 +189,7 @@
   - In `lib/features/onboarding/presentation/permission_setup_screen.dart`, build a single-screen onboarding view explaining the `09:00` – `18:00` lock-screen passive exposure window.
   - Wire `"Enable Permissions"` to call `requestNotificationsPermission()` and `requestExactAlarmsPermission()` on the Android plugin implementation, then navigate to `HomeScreen`.
 
-- [ ] ### Task 5.2: Home Screen, Status Tabs, and Nightly Test Banner
+- [X] ### Task 5.2: Home Screen, Status Tabs, and Nightly Test Banner
   - In `lib/features/phrases/presentation/providers/phrases_provider.dart`, expose Riverpod `StreamProvider`s for `activePhrases`, `registeredPhrases`, and `learnedPhrases`, plus `testEligibilityProvider`. Enable starting only from `18:00` through `23:59`, when active phrases exist and `testStartedDate` is not today's local date.
   - In `lib/features/phrases/presentation/widgets/nightly_test_banner.dart`, render the top status card with these states: `09:00–17:59`: `"Passive mode active. Test unlocks at 6:00 PM."`; eligible test: `"Ready for your daily recall (X phrases)."`; already attempted: `"Today's test has been used. Come back tomorrow at 6:00 PM."`; no active phrases: `"Add phrases to start learning."`; `00:00–08:59`: `"Notifications start at 9:00 AM. Your test opens at 6:00 PM."`. Disable the button except when eligible.
   - In `lib/features/phrases/presentation/widgets/phrase_card.dart` and `home_screen.dart`, build the 3-tab layout (`Active (X/5)`, `Queue (X)`, `Learned (X)`), phrase cards showing bold English and muted Spanish text, swipe/icon deletion with confirmation, and the `+ Add Phrase` FAB.
