@@ -87,6 +87,23 @@ class NotificationSchedulerService {
     return notificationsGranted && exactAlarmsGranted;
   }
 
+  Future<bool> arePermissionsGranted() async {
+    await initialize();
+    final androidPlugin = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    if (androidPlugin == null) {
+      return false;
+    }
+
+    final notificationsGranted =
+        await androidPlugin.areNotificationsEnabled() ?? false;
+    final exactAlarmsGranted =
+        await androidPlugin.canScheduleExactNotifications() ?? false;
+    return notificationsGranted && exactAlarmsGranted;
+  }
+
   Future<void> syncDaytimeNotifications(
     List<Phrase> activePhrases,
     DateTime now,

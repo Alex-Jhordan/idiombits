@@ -17,6 +17,7 @@ dependencies:
   intl: ^0.20.3
   path: ^1.9.1
   path_provider: ^2.1.6
+  shared_preferences: ^2.5.3
   sqlite3_flutter_libs: ^0.5.39
   timezone: ^0.11.2
 

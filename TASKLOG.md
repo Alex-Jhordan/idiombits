@@ -185,7 +185,7 @@
 
 ## Phase 5: UI Implementation (Onboarding, Home, Add Sheet & Nightly Test)
 
-- [ ] ### Task 5.1: First-Launch Permission Setup Screen
+- [X] ### Task 5.1: First-Launch Permission Setup Screen
   - In `lib/features/onboarding/presentation/permission_setup_screen.dart`, build a single-screen onboarding view explaining the `09:00` – `18:00` lock-screen passive exposure window.
   - Wire `"Enable Permissions"` to call `requestNotificationsPermission()` and `requestExactAlarmsPermission()` on the Android plugin implementation, then navigate to `HomeScreen`.
 
