@@ -211,7 +211,7 @@
 
 ## Phase 6: Automated Testing & Local Pilot
 
-- [ ] ### Task 6.1: Unit & Widget Test Suite
+- [X] ### Task 6.1: Unit & Widget Test Suite
   - Create `test/domain/fifo_queue_test.dart` using an in-memory Drift database (`NativeDatabase.memory()`) verifying 5-active cap, FIFO ordering by `createdAt`, and immediate promotion upon `markPhraseAsLearned`.
   - Create `test/utils/cycle_time_helper_test.dart` verifying quiet/passive/test phases at `00:00`, `08:59`, `09:00`, `17:59`, `18:00`, and `23:59`, and verifying that `cycle_date` uses the current local date.
   - Create `test/utils/text_normalizer_test.dart` verifying case, punctuation, and whitespace normalization without synonym or contraction expansion.

@@ -41,13 +41,8 @@ class _PermissionSetupGateState extends ConsumerState<PermissionSetupGate> {
     return true;
   }
 
-  Future<void> _saveSetupCompleted(
-    SharedPreferences preferences,
-  ) async {
-    final saved = await preferences.setBool(
-      _permissionSetupCompletedKey,
-      true,
-    );
+  Future<void> _saveSetupCompleted(SharedPreferences preferences) async {
+    final saved = await preferences.setBool(_permissionSetupCompletedKey, true);
     if (!saved) {
       throw StateError('Could not save the permission setup status.');
     }
@@ -200,9 +195,8 @@ class _PermissionSetupScreenState extends State<PermissionSetupScreen> {
                   Text(
                     'Stay close to your phrases',
                     textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: Theme.of(context).textTheme.headlineSmall
+                        ?.copyWith(fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 16),
                   Text(
@@ -231,9 +225,7 @@ class _PermissionSetupScreenState extends State<PermissionSetupScreen> {
                           ? const SizedBox(
                               width: 20,
                               height: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                              ),
+                              child: CircularProgressIndicator(strokeWidth: 2),
                             )
                           : const Text('Enable Permissions'),
                     ),

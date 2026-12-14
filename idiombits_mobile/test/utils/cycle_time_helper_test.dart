@@ -33,10 +33,7 @@ void main() {
     test('interprets UTC instants using the device-local time', () {
       final instant = DateTime.utc(2026, 6, 7, 17, 30);
 
-      expect(
-        getCurrentPhase(instant),
-        getCurrentPhase(instant.toLocal()),
-      );
+      expect(getCurrentPhase(instant), getCurrentPhase(instant.toLocal()));
     });
   });
 

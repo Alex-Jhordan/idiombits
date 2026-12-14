@@ -167,6 +167,27 @@ void main() {
     expect(cancelledIds, isEmpty);
   });
 
+  test('never schedules more than five active phrases', () async {
+    final phrases = <Phrase>[];
+    for (var index = 1; index <= 7; index++) {
+      phrases.add(
+        await _insertActivePhrase(database, 'spanish $index', 'english $index'),
+      );
+    }
+    final localNow = _futureLocalTime(
+      'America/Los_Angeles',
+      daysAhead: 1,
+      hour: 9,
+    );
+
+    await scheduler.syncDaytimeNotifications(phrases, localNow.toUtc());
+
+    expect(
+      notificationCalls.where((call) => call.method == 'zonedSchedule'),
+      hasLength(5),
+    );
+  });
+
   test('does not schedule at or after 18:00 local time', () async {
     final phrase = await _insertActivePhrase(database, 'uno', 'one');
     final localNow = _futureLocalTime(
