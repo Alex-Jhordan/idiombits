@@ -198,7 +198,7 @@
   - In `lib/features/phrases/presentation/widgets/add_phrase_sheet.dart`, build a modal bottom sheet with a multi-line Spanish input field (`maxLength: 200`) and `"Translate & Save"` CTA.
   - Handle loading state (`"Adapting..."` spinner, disabled input), `DioException` offline/timeout states (inline error banner preserving typed text), and success state (closing modal and showing confirmation snackbar).
 
-- [ ] ### Task 5.4: Single-Attempt Active Recall Test Screen
+- [X] ### Task 5.4: Single-Attempt Active Recall Test Screen
   - In `lib/features/recall_test/presentation/providers/recall_test_provider.dart`, implement a `StateNotifier` that:
     - When the user starts a test, verify the local time is `18:00–23:59`, the active list is non-empty, and today's marker is unset. Immediately write today's local date to `testStartedDate`, then snapshot the current active phrases (`List<Phrase> testQueue`) in memory. This consumes the only test session for the date, even if the app closes or the user exits.
     - Tracks `currentIndex`, `userInput`, `isChecked`, `lastAnswerCorrect`, and `learnedCount` in memory only. Do not persist the snapshot, answers, score, or test history.

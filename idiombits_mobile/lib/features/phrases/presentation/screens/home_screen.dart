@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/database/app_database.dart';
+import '../../../recall_test/presentation/providers/recall_test_provider.dart';
+import '../../../recall_test/presentation/screens/active_recall_screen.dart';
 import '../providers/phrases_provider.dart';
 import '../widgets/add_phrase_sheet.dart';
 import '../widgets/nightly_test_banner.dart';
@@ -57,10 +59,30 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     }
   }
 
-  void _showPendingFeature(String feature) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('$feature will be available in a later step.')),
-    );
+  Future<void> _startNightlyTest() async {
+    final controller = ref.read(recallTestProvider.notifier);
+    final started = await controller.startTest();
+    if (!mounted) {
+      return;
+    }
+    if (!started) {
+      final errorMessage =
+          ref.read(recallTestProvider).errorMessage ??
+          'Could not start the daily test.';
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(errorMessage)));
+      return;
+    }
+
+    try {
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (context) => const ActiveRecallScreen(),
+        ),
+      );
+    } finally {
+      controller.endSession();
+    }
   }
 
   Future<void> _openAddPhraseSheet() async {
@@ -169,7 +191,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
               child: NightlyTestBanner(
                 eligibility: eligibility,
-                onTakeTest: () => _showPendingFeature('The nightly test'),
+                onTakeTest: _startNightlyTest,
               ),
             ),
             Expanded(

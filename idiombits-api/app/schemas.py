@@ -25,3 +25,7 @@ class IdiomizeResponse(BaseModel):
         if not phrase:
             raise ValueError("english_phrase must not be blank")
         return phrase
+
+
+class IdiomizeGenerationSchema(BaseModel):
+    english_phrase: str = Field(min_length=1)
